@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cute Coding 💻✨</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #cdb4db);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Fira Code', monospace;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #1e1e2e;
+      width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      padding: 20px;
+      color: #fff;
+      z-index: 10;
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+
+    .mascot {
+      font-size: 48px;
+      text-align: center;
+      animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .code {
+      background: #111827;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 10px;
+      min-height: 140px;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .keyword { color: #c792ea; }
+    .string { color: #ecc48d; }
+    .comment { color: #6ee7b7; }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      background: white;
+      animation: blink 10s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #f472b6;
+      color: #1e1e2e;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.10s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #fb7185;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: rise 20s linear infinite;
+      opacity: 0.8;
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+    <audio id="lofi" autoplay loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-relaxing-lofi-chill-112.mp3" type="audio/mpeg">
+        your browser does not support audio.
+    </audio>
+
+  <div class="card">
+    <div class="header">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="mascot">🐱‍💻</div>
+
+    <div class="code" id="code"></div>
+
+    <button onclick="sendLove()">💕 click 💕</button>
+  </div>
+
+  <script>
+    const codeText = `Happy Birthday My Love ✨
+Thank you for being my safe place, my biggest supporter, and my favorite person. I’m so grateful for you today and always 🤍;
+
+4 tahun bersama bukan tentang semuanya sempurna, tapi tentang kita yang masih bertahan walaupun selalu bergaduh.{
+  Terima kasih sebab tak pernah berhenti memilih kita. Semoga kita terus belajar, sabar, dan saling mencintai 🤍;
+}
+
+7/2 is our birthday
+Muhammad Hafizuddin(cinta hati😍());`;
+
+    let index = 0;
+    const speed = 35;
+    const codeEl = document.getElementById("code");
+
+    function type() {
+      if (index < codeText.length) {
+        codeEl.innerHTML += codeText.charAt(index);
+        index++;
+        setTimeout(type, speed);
+      } else {
+        codeEl.innerHTML += '<span class="cursor"></span>';
+      }
+    }
+
+    type();
+
+    function sendLove() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        heart.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
